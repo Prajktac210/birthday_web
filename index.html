@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Cinematic Birthday Surprise | For Someone Special</title>
+    <!-- High-End Typography -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+
+</head>
+
+<body>
+
+    <!-- HERO SECTION -->
+    <section id="hero-page" class="page active">
+        <div id="particle-container"
+            style="position: absolute; width: 100%; height: 100%; top:0; left:0; pointer-events: none;"></div>
+        <h1 class="hero-title">Happy Birthday,Didi</h1>
+        <p class="hero-sub">A Story of Love, Laughter & Beautiful Memories</p>
+        <button class="btn-neon" onclick="transitionTo('message-slider-page')">Open Your Gift</button>
+    </section>
+
+    <!-- MESSAGE SLIDER SECTION -->
+    <section id="message-slider-page" class="page">
+        <div id="slider-particles"
+            style="position: absolute; width: 100%; height: 100%; top:0; left:0; pointer-events: none;"></div>
+        <div class="slider-card">
+            <div id="step-1" class="step-content active">
+                <h2 class="step-text">It's Your Special Day</h2>
+                <button class="btn-neon" onclick="nextStep(2)">Next</button>
+            </div>
+            <div id="step-2" class="step-content">
+                <h2 class="step-text">Have a look at it Madam Jii</h2>
+                <button class="btn-neon" onclick="nextStep(3)">Next</button>
+            </div>
+            <div id="step-3" class="step-content">
+                <h2 class="step-text">Ready for your surprise?</h2>
+                <button class="btn-neon" onclick="finishSlider()">Let's Go</button>
+            </div>
+            <div class="slider-dots">
+                <div id="dot-1" class="dot active"></div>
+                <div id="dot-2" class="dot"></div>
+                <div id="dot-3" class="dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CELEBRATION SECTION -->
+    <section id="celebration-page" class="page">
+        <div class="fairy-lights-container" id="fairy-lights-container">
+            <svg class="wire-svg" preserveAspectRatio="none" viewBox="0 0 1000 150">
+                <path id="wire-path" d="M0,20 Q100,60 200,20 T400,20 T600,20 T800,20 T1000,20" />
+            </svg>
+        </div>
+        <div class="glass-container" style="background: transparent; border: none; box-shadow: none;">
+            <h2 id="celeb-hint" style="font-size: 1.5rem; margin-bottom: 30px; letter-spacing: 2px;">The Stage is Set...
+            </h2>
+            <button id="celeb-master-btn" class="btn-neon" onclick="celebFlow()">💡 Turn On Lights</button>
+        </div>
+    </section>
+
+    <!-- CURTAIN SECTION -->
+    <section id="curtain-page" class="page" style="padding: 0;">
+        <div class="stage" id="stage">
+            <div class="curtain-panel curtain-left"></div>
+            <div class="curtain-panel curtain-right"></div>
+            <div class="secret-content">
+                <div class="message-card" id="message-card">
+                    <h2
+                        style="font-family: 'Dancing Script'; font-size: clamp(2rem, 5vw, 3.5rem); color: var(--accent); margin-bottom: 20px;">
+                        To My Amazing Didi ❤️
+                    </h2>
+
+                    <p style="font-size: clamp(1rem, 2vw, 1.2rem); line-height: 1.8; color: rgba(255,255,255,0.85);">
+                        Happy Birthday to the most wonderful sister anyone could ever ask for! 💖
+                        Your kindness, strength, and endless love make every day brighter. Thank you for
+                        always being my guide, my biggest supporter, and my forever friend.
+                        I hope this special day brings you as much happiness as you have brought into the
+                        lives of everyone around you. May all your dreams come true, your smile never fade,
+                        and your heart always be filled with love, laughter, and unforgettable memories.
+                        You deserve nothing but the very best today and always.
+                        Happy Birthday, Didi! 🎂✨
+                    </p>
+                    <button class="btn-neon" style="margin-top: 40px; animation: none;"
+                        onclick="transitionTo('gallery-page')">Our Memories</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UPDATED GALLERY SECTION -->
+    <section id="gallery-page" class="page">
+        <!-- Persistent Background Elements -->
+        <div id="gallery-bg-elements"
+            style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1;">
+        </div>
+
+        <h2 class="gallery-title">Moments in Time</h2>
+
+        <div class="gallery-grid">
+
+            <!-- Memory 1 -->
+            <div class="memory-card">
+                <img src="images/1S4A4632.JPG" alt="Birthday Memory 1">
+                <div class="memory-hover-overlay">
+                    <p class="hover-message">Every smile of yours makes our family brighter. ❤️</p>
+                </div>
+            </div>
+
+            <!-- Memory 2 -->
+            <div class="memory-card">
+                <img src="images/file_000000009e5071fabb28100cc70bca2b.png" alt="Birthday Memory 2">
+                <div class="memory-hover-overlay">
+                    <p class="hover-message">The best sister, the biggest blessing. 💕</p>
+                </div>
+            </div>
+
+            <!-- Memory 3 -->
+            <div class="memory-card">
+                <img src="images/IMG-20240223-WA0045.jpg" alt="Birthday Memory 3">
+                <div class="memory-hover-overlay">
+                    <p class="hover-message">Every picture holds a beautiful memory with you. 📸✨</p>
+                </div>
+            </div>
+
+            <!-- Memory 4 -->
+            <div class="memory-card">
+                <img src="images/IMG-20241229-WA0000.jpg" alt="Birthday Memory 4">
+                <div class="memory-hover-overlay">
+                    <p class="hover-message">Your happiness means the world to me. 🌸</p>
+                </div>
+            </div>
+
+            <!-- Memory 5 -->
+            <div class="memory-card">
+                <img src="images/IMG-20251023-WA0006.jpg" alt="Birthday Memory 5">
+                <div class="memory-hover-overlay">
+                    <p class="hover-message">Life is more beautiful because you're in it. 💖</p>
+                </div>
+            </div>
+
+            <!-- Memory 6 -->
+            <div class="memory-card">
+                <img src="images/IMG-20260530-WA0005.jpg" alt="Birthday Memory 6">
+                <div class="memory-hover-overlay">
+                    <p class="hover-message">Happy Birthday to my forever superhero, Didi! 🎂👑</p>
+                </div>
+            </div>
+            <div style="text-align: center; padding: 80px 0 40px;">
+                <button class="btn-neon" onclick="location.reload()">Replay The Magic</button>
+            </div>
+
+    </section>
+
+   <audio id="birthday-audio" autoplay loop>
+    <source src="./tu_jo_mila.mp3" type="audio/mpeg">
+</audio>
+
+    <script>
+        // --- Navigation Logic ---
+        function transitionTo(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(pageId);
+            target.classList.add('active');
+
+            if (pageId === 'curtain-page') {
+                setTimeout(() => {
+                    document.getElementById('stage').classList.add('open');
+                    startSparkles('message-card');
+                }, 1000);
+            }
+            if (pageId === 'gallery-page') {
+                startGalleryEffects();
+            }
+        }
+
+        // --- Heart Particles (Shared) ---
+        function createHeart(containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const heart = document.createElement('div');
+            heart.style.position = 'absolute';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.bottom = '-10vh';
+            heart.style.color = 'var(--accent)';
+            heart.innerHTML = '❤️';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animation = `floatHeart ${Math.random() * 3 + 3}s linear forwards`;
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+
+        setInterval(() => createHeart('particle-container'), 300);
+        setInterval(() => createHeart('slider-particles'), 400);
+
+        // --- Slider Logic ---
+        function nextStep(step) {
+            document.querySelectorAll('.step-content').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.dot').forEach(d => d.classList.remove('active'));
+            document.getElementById(`step-${step}`).classList.add('active');
+            document.getElementById(`dot-${step}`).classList.add('active');
+        }
+
+        function finishSlider() {
+            transitionTo('celebration-page');
+        }
+
+        // --- Celebration Flow ---
+        let celebStep = 1;
+        function celebFlow() {
+            const btn = document.getElementById('celeb-master-btn');
+            const hint = document.getElementById('celeb-hint');
+            const page = document.getElementById('celebration-page');
+            const lights = document.getElementById('fairy-lights-container');
+
+            if (celebStep === 1) {
+                page.classList.add('bright');
+                lights.style.opacity = '1';
+                hint.innerText = "Music makes it better...";
+                btn.innerText = "🎵 Play Music";
+                celebStep = 2;
+            } else if (celebStep === 2) {
+                const audio = document.getElementById('birthday-audio');
+                audio.play().catch(() => { });
+                hint.innerText = "Let the colors fly!";
+                btn.innerText = "🎈 Fly Balloons";
+                celebStep = 3;
+            } else if (celebStep === 3) {
+                spawnBalloons(document.body);
+                hint.innerText = "Almost there...";
+                btn.innerText = "✨ Show The Message";
+                celebStep = 4;
+            } else {
+                transitionTo('curtain-page');
+            }
+        }
+
+        // --- Realistic Balloons Logic ---
+        function spawnBalloons(targetContainer) {
+            const colorGradients = [
+                ['#ff2d55', '#800020'], ['#74b9ff', '#0984e3'],
+                ['#55efc4', '#00b894'], ['#ffeaa7', '#fdcb6e'],
+                ['#a29bfe', '#6c5ce7'], ['#ff9ff3', '#f368e0']
+            ];
+
+            const interval = setInterval(() => {
+                const b = document.createElement('div');
+                const shine = document.createElement('div');
+                b.classList.add('balloon');
+                shine.classList.add('balloon-shine');
+                const gradient = colorGradients[Math.floor(Math.random() * colorGradients.length)];
+                b.style.left = Math.random() * 95 + 'vw';
+                b.style.background = `radial-gradient(circle at 70% 30%, ${gradient[0]}, ${gradient[1]})`;
+                b.style.boxShadow = `inset -10px -10px 20px rgba(0,0,0,0.3), 0 10px 30px rgba(0,0,0,0.2)`;
+                b.appendChild(shine);
+                targetContainer.appendChild(b);
+                setTimeout(() => b.remove(), 8000);
+            }, 400);
+            setTimeout(() => clearInterval(interval), 6000);
+        }
+
+        // --- Gallery Special Effects ---
+        function startGalleryEffects() {
+            const container = document.getElementById('gallery-bg-elements');
+            // Spawn continuous balloons in background of gallery
+            setInterval(() => {
+                if (document.getElementById('gallery-page').classList.contains('active')) {
+                    spawnBalloons(container);
+                }
+            }, 8000);
+
+            // Random sparkles in gallery
+            setInterval(() => {
+                if (document.getElementById('gallery-page').classList.contains('active')) {
+                    const s = document.createElement('div');
+                    s.classList.add('gallery-sparkle');
+                    s.style.width = s.style.height = (Math.random() * 6 + 2) + 'px';
+                    s.style.top = Math.random() * 100 + '%';
+                    s.style.left = Math.random() * 100 + '%';
+                    container.appendChild(s);
+                    setTimeout(() => s.remove(), 2000);
+                }
+            }, 200);
+        }
+
+        let messageSparkleInterval = null;
+        function startSparkles(targetId) {
+            const card = document.getElementById(targetId);
+            if (!card) return;
+            if (messageSparkleInterval) clearInterval(messageSparkleInterval);
+            messageSparkleInterval = setInterval(() => {
+                const s = document.createElement('div');
+                s.classList.add('sparkle-particle');
+                s.style.width = s.style.height = (Math.random() * 4 + 2) + 'px';
+                s.style.top = Math.random() * 100 + '%';
+                s.style.left = Math.random() * 100 + '%';
+                card.appendChild(s);
+                setTimeout(() => s.remove(), 1000);
+            }, 200);
+        }
+
+        function initFairyLights() {
+            const container = document.getElementById('fairy-lights-container');
+            const path = document.getElementById('wire-path');
+            const pathLength = path.getTotalLength();
+            const bulbCount = 25;
+            for (let i = 0; i <= bulbCount; i++) {
+                const distance = (i / bulbCount) * pathLength;
+                const point = path.getPointAtLength(distance);
+                const bulb = document.createElement('div');
+                bulb.classList.add('bulb-teardrop');
+                bulb.style.left = `${(point.x / 1000) * 100}%`;
+                bulb.style.top = `${point.y}px`;
+                bulb.style.setProperty('--d', `${0.5 + Math.random() * 2}s`);
+                container.appendChild(bulb);
+            }
+        }
+
+        window.onload = () => {
+            initFairyLights();
+        };
+    </script>
+</body>
+
+</html>
